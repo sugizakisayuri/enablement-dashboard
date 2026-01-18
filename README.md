@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Enablement Dashboard (Learning Prototype)
 
-## Getting Started
+株式会社ナレッジワーク様の選考用ポートフォリオとして開発中の、学習記録可視化ダッシュボードです。
+「できる喜びが巡る日々」をUIとして表現することを目指し、開発を進めています。
 
-First, run the development server:
+## 🚀 現在のステータス
+**【設計・環境構築フェーズ完了】**
+現在はアーキテクチャ設計と環境構築が完了し、UIコンポーネントの実装を進めている段階です。
+面接時までに、主要な画面（学習ログ一覧、進捗グラフ）の実装を完了させる予定です。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🛠 技術スタック (選定理由)
+貴社の採用技術に準拠し、スケーラビリティと保守性を重視した構成にしています。
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Framework**: Next.js (App Router)
+  - サーバーサイドレンダリングによるパフォーマンス最適化のため採用。
+- **Language**: TypeScript
+  - 型安全性による堅牢なコード記述、開発効率向上のため採用。
+- **Styling**: Tailwind CSS
+  - 迅速なスタイリングとデザインシステム構築のため採用。
+- **Component Design**: Atomic Design (Inspired)
+  - 再利用可能なコンポーネント設計を意識しています。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📂 ディレクトリ構成の設計思想
+機能単位(features)とUI部品(components)を分離し、関心ごとの分離を図っています。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+src/
+├── app/                 # Next.js App Router (ページルーティング)
+├── components/          # 共通UIコンポーネント
+│   ├── ui/              # 最小単位の部品 (Button, Card等)
+│   └── layouts/         # ヘッダー・フッター等のレイアウト
+├── features/            # 機能ごとのコンポーネント
+│   └── dashboard/       # ダッシュボード機能に関連するロジックとUI
+└── types/               # TypeScriptの型定義
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📅 今後の開発ロードマップ
+1. [x] Next.js + TypeScript 環境構築
+2. [x] ディレクトリ構成・コンポーネント設計
+3. [ ] `ui/Button`, `ui/Card` 等の共通コンポーネント実装
+4. [ ] ダッシュボード画面のモックアップ実装
